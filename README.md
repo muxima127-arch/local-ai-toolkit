@@ -87,7 +87,7 @@ Saved session (`session-<id>.json`):
 
 `lait export <session> -f md`:
 
-```markdown
+````markdown
 # Session 20261130T115345639197Z
 
 - Created: 2026-11-30T11:53:45+00:00
