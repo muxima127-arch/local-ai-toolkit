@@ -41,7 +41,8 @@ def test_models_ollama_unavailable_exit_code(capsys: pytest.CaptureFixture[str])
     err = urllib.error.URLError(ConnectionRefusedError(61, "Connection refused"))
     with mock.patch("urllib.request.urlopen", side_effect=err):
         assert cli.main(["models"]) == EXIT_UNAVAILABLE
-    assert "cannot reach Ollama" in capsys.readouterr().err
+    err_text = capsys.readouterr().err
+    assert "cannot reach Ollama" in err_text and "ollama serve" in err_text
 
 
 def test_run_saves_session_and_prints_response(

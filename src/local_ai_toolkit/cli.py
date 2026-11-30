@@ -10,7 +10,7 @@ from pathlib import Path
 from . import __version__, session
 from .client import ModelInfo, OllamaClient, Transport, urllib_transport
 from .demo import demo_transport
-from .errors import EXIT_OK, InputError, ToolkitError
+from .errors import EXIT_OK, InputError, OllamaUnavailableError, ToolkitError
 
 DEFAULT_SESSION_DIR = ".lait-sessions"
 
@@ -131,6 +131,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return handlers[args.command](args)
     except ToolkitError as exc:
         print(f"error: {exc}", file=sys.stderr)
+        if isinstance(exc, OllamaUnavailableError):
+            print(
+                "hint: is the server running? Start it with `ollama serve`, "
+                "or try `--demo` for the mock.",
+                file=sys.stderr,
+            )
         return exc.exit_code
 
 
